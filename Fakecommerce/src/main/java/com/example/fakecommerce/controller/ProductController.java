@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.fakecommerce.dtos.CreateProductRequestDto;
+import com.example.fakecommerce.dtos.GetProductResponseDto;
 import com.example.fakecommerce.schema.Product;
 import com.example.fakecommerce.services.ProductService;
 
@@ -27,12 +28,12 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public List<Product> getAll() {
+    public List<GetProductResponseDto> getAll() {
         return productService.getAllProducts();
     }
 
     @GetMapping("/{id}")
-    public Product getById(@PathVariable("id") Long id) {
+    public GetProductResponseDto getById(@PathVariable("id") Long id) {
         return productService.getProductById(id);
     }
 
@@ -48,12 +49,12 @@ public class ProductController {
     }
 
     @GetMapping("/category/{category}")
-    public List<Product> getProductsByCategory(@PathVariable("category") String category){
+    public List<Product> getProductsByCategory(@PathVariable("category") String category) {
         return productService.getProductsByCategory(category);
     }
 
     @GetMapping("/categories")
-    public List<String> getAllCategories(){
+    public List<String> getAllCategories() {
         return productService.getAllCategories();
     }
 
